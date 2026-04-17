@@ -39,7 +39,7 @@ impl RefLogStream {
     /// Spawns a git process to stream the reflog with ISO dates and subjects.
     pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
         let mut child = Command::new("git")
-            .args(["log", "-g", "--date=iso-strict", "--pretty=format:%cd|%gs"])
+            .args(["log", "-g", "--date=iso-strict", "--pretty=format:%gd|%gs"])
             .stdout(Stdio::piped())
             .spawn()?;
 
