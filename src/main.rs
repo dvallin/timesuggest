@@ -65,6 +65,12 @@ impl Iterator for RefLogStream {
                     return Some(Err("Failed to parse reflog line".into()));
                 };
 
+                // Strip HEAD@{...} wrapper from reflog date format
+                let date_str = date_str
+                    .strip_prefix("HEAD@{")
+                    .and_then(|s| s.strip_suffix('}'))
+                    .unwrap_or(date_str);
+
                 let entry = DateTime::parse_from_rfc3339(date_str)
                     .map(|date| RefLogEntry {
                         date,
